@@ -2,7 +2,7 @@
 
 Training-free, channel-selective frequency editing in the Stable Diffusion 1.5 VAE latent space.
 
-![SPICE Overview](figures/structure.svg)
+![SPICE Overview](figures/fig1.png)
 
 ## Method
 
