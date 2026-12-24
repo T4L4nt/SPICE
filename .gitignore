@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local data, weights, and outputs
+data/
+models/
+outputs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,43 @@
+pipeline:
+  # Stable Diffusion 1.5 checkpoint and config
+  model_path: models/v1-5-pruned-emaonly.safetensors
+  original_config: models/v1-inference.yaml
+  sampler: dpmpp_2m_karras # dpmpp_2m_karras | euler | euler_a
+
+  # Input / output paths (relative to repo root or absolute)
+  input_image: data/input.jpg
+  output_dir: outputs
+  output_name: result.png
+  fft_vis_output: visualize_channels.png
+
+  # Generation settings
+  prompt: "watercolor, masterpiece, wet on wet"
+  negative_prompt: "worst quality, low quality, blurry, bad anatomy, bad hands, text, error"
+  strength: 0.55
+  guidance_scale: 9.0
+  num_inference_steps: 25
+  seed: 42
+  width: 512
+  height: 512
+  device: cuda
+  dtype: fp32 # fp16 | fp32
+
+  # SPICE editor settings
+  editor_strength: 1.8
+  structure_alpha: 0.6
+  style_beta: 0.18
+
+  # Adaptive strength estimated from read-only structure channels (c0, c1)
+  adaptive_strength: true
+  adaptive_target_hf_ratio: 0.28
+  adaptive_min_scale: 0.75
+  adaptive_max_scale: 1.8
+  adaptive_structure_channels: [0, 1]
+
+  # Frequency-domain DoG shaping filter
+  radius_low: 10.0
+  radius_mid: 30.0
+  transition_width: 2.0
+  use_window: true
+  window_type: tukey # tukey | hann | none
+  window_alpha: 0.25
